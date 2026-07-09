@@ -12,3 +12,6 @@ OllamaSetup.exe /F:Ollama[此处为自定义目录]
 Ollama run qwen3.5:2b
 ```
 安装完成后Ollama自带一个客户端对话工具，使用```Ollama list```罗列出当前本地已经部署的模型
+
+## 官方开放API
+以DeepSeek API开放平台为例，在platform创建API key
