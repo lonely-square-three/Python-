@@ -14,4 +14,3 @@ print(c)
 
 for i in c:
     print(type(i))
-
