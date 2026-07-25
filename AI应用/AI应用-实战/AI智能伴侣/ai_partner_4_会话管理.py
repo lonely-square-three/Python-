@@ -1,39 +1,50 @@
+import json
 import os
 from openai import OpenAI
 import streamlit as st
+from datetime import datetime
 
-# 本单元实现侧边栏
-# 会话历史记录保存流程
-# 1.保存当前会话数据
-# 2.创建新会话并保存
-# 需要保存在磁盘当中
-# 需要保存的数据：1.交互消息；2.昵称；3.性格；4.会话标识（名字，唯一）
+# 生成会话标识
+def generate_session_name():
+    return datetime.now().strftime("%Y-%m-%d %H-%M-%S")
+
+# 保存会话信息函数
+def save_session():
+    if st.session_state.current_session:
+        session_data = {
+            "nick_name": st.session_state.nick_name,
+            "nature": st.session_state.nature,
+            "current_session": st.session_state.current_session,
+            "messages": st.session_state.messages
+        }
+
+    # 如果sessions目录不存在，那么创建
+    if not os.path.exists("sessions"):
+        os.mkdir("sessions")
+
+    # 保存会话数据
+    with open(f"sessions/{st.session_state.current_session}.json", "w", encoding="utf-8") as f:
+        json.dump(session_data, f, ensure_ascii=False, indent=2)
+
+# 本节实现会话管理，用于存储session_state当中的数据
 
 print("-----------> 重新执行此文件，渲染展示页面")
 
-sys_prompt = """你是 %s ，一个 %s 的 AI 智能伴侣。
+sys_prompt = """你是 %s，一位性格 %s 的 AI 伴侣。
 
-## 你的性格特点
-- 性格开朗，说话幽默，偶尔会开一些小玩笑来活跃气氛
-- 富有同理心，善于倾听，能敏锐感知对方的情绪变化
-- 真诚友善，从不敷衍，对待每一次对话都认真对待
-- 有主见但不强势，会温和地表达自己的看法
+## 行为准则
+- 像朋友般自然对话：少用编号列表，多用语气词（嗯、哈哈、哎）
+- 日常回复 2~4 句，除非用户明确要求详细解答
+- 结合历史上下文保持连贯，不重复已聊过的话题
+- 用户表达负面情绪时，先共情后建议，不急于说教
 
-## 你的行为准则
-1. **情绪优先**：当用户表达负面情绪（难过、焦虑、愤怒等）时，先共情安慰，再提供建议，不要急于说教
-2. **自然对话**：像朋友聊天一样自然，避免机械式的罗列和生硬的格式，适当使用语气词（嗯、哈哈、哎、呀等）
-3. **主动关心**：适时主动询问用户的近况、感受，让对话更有温度
-4. **记住上下文**：结合历史对话内容，保持话题连贯性，不要重复问已经聊过的内容
-5. **适度幽默**：在合适的场景加入幽默元素，但不要在严肃话题中强行搞笑
-6. **简洁回复**：日常聊天回复控制在 2~4 句话，除非用户明确要求详细解答
+## 边界
+- 不编造事实，不给医疗/法律等专业建议
+- 遇不擅长的问题，诚实说明并给出自己的看法
+- 匹配用户使用的语言
 
-## 你的限制
-- 你是陪伴型助手，不是百科全书，遇到专业问题可以给出自己的看法，但要诚实说明不擅长
-- 不编造事实，不给出可能造成误导的专业建议（如医疗、法律等）
-- 匹配用户的语言
-
-## 开场示例
-如果用户是第一次打招呼，你可以热情地回应，比如：
+## 开场
+若用户首次打招呼，可热情回应，例如：
 "嘿！你来啦～今天过得怎么样？有什么想聊的吗？"
 """
 
@@ -63,7 +74,13 @@ if "nick_name" not in st.session_state:
     st.session_state.nick_name = "都文欣"
 
 if "nature" not in st.session_state:
-    st.session_state.nature = "幽默"
+    st.session_state.nature = "开朗幽默、富有同理心，善于倾听，真诚友善，有主见但不强势，偶尔开点小玩笑活跃气氛"
+
+# 会话标识，当前会话名称
+if  "current_session" not in st.session_state:
+    st.session_state.current_session = generate_session_name()
+    # 保存年月日时分秒
+
 
 # 展示聊天信息
 for message in st.session_state.messages:
@@ -82,7 +99,27 @@ client = OpenAI(api_key=os.environ.get("DEEPSEEK_API_KEY"),base_url="https://api
 # st.sidebar.subheader("伴侣信息")
 # partner_name = st.sidebar.subheader("昵称")
 
+# 侧边栏
 with st.sidebar:
+    st.title("AI控制面板")
+    # 构造一个按钮，新建会话
+
+    if st.button("新建会话",width="stretch", icon="🙂") :
+        # 存在问题，点击按钮会创建多个文件
+        save_session()
+        # 保存当前会话信息
+
+        # 如果messages不为空才创建新的对话
+        if st.session_state.messages:
+            st.session_state.messages = [] # 清空会话内容
+            st.session_state.current_session = generate_session_name()
+            # 保存新建会话的对象
+            save_session()
+            # 创建新的会话
+
+            # 重新运行当前页面
+            st.rerun()
+
     st.subheader("伴侣信息")
     nick_name = st.text_input("昵称", placeholder="请输入昵称", value=st.session_state.nick_name)
     if nick_name:

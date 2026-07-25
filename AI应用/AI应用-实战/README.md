@@ -9,9 +9,12 @@ AI应用-实战/
 ├── streamlit学习.py     # Streamlit 框架入门示例
 ├── README.md            # 本说明文件
 └── AI智能伴侣/          # 实战项目：对话式 AI Web 应用
-    ├── ai_partner_1.py  # 阶段一：基本布局 & 单次交互
-    ├── ai_partner_2.py  # 阶段二：会话记忆 & 多轮对话
-    ├── logo/           # 应用 logo 资源
+    ├── ai_partner_1_界面布局.py          # 阶段一：基本布局 & 单次交互
+    ├── ai_partner_2_多轮记忆.py          # 阶段二：会话记忆 & 多轮对话
+    ├── ai_partner_3_流式输出.py          # 阶段三：流式输出 & 侧边栏伴侣信息
+    ├── ai_partner_4_会话管理.py          # 阶段四：会话数据持久化
+    ├── ai_partner_5_展示会话列表.py      # 阶段五：历史会话列表展示
+    ├── logo/                             # 应用 logo 资源
     └── 介绍.md         # 项目详细说明
 ```
 
@@ -35,7 +38,7 @@ AI应用-实战/
 + 技术栈：Python + Streamlit（Web 界面）+ OpenAI SDK（调用 DeepSeek API）
 + 部署方式：官方开放 API，密钥通过环境变量 `DEEPSEEK_API_KEY` 注入
 + 核心功能：幽默风格对话、多轮会话记忆（session_state 历史 "滚雪球"）
-+ 运行命令：`streamlit run ai_partner_2.py`
++ 运行命令：`streamlit run ai_partner_2_多轮记忆.py`
 
 详细说明见：[AI智能伴侣/介绍.md](AI智能伴侣/介绍.md)
 
@@ -51,6 +54,6 @@ AI应用-实战/
    ```
 3. 启动对应脚本
    ```powershell
-   streamlit run ai_partner_2.py
+   streamlit run ai_partner_2_多轮记忆.py
    ```
 4. 浏览器自动打开 `http://localhost:8501` 即可开始对话
