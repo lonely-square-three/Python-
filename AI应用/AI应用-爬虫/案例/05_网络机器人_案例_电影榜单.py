@@ -7,6 +7,7 @@ from lxml import html
 sys.stdout.reconfigure(encoding='utf-8')
 
 # 常量
+MOVIE_LIST_FILE = "movie_list.csv"
 TMDB_BASE_URL = "https://www.themoviedb.org"
 TMDB_TOP_URL = "https://www.themoviedb.org/movie/top-rated"
 
@@ -25,7 +26,7 @@ def get_movie_info(movie_info_url):
     movie_languages = movie_doc.xpath("//*[@id='media_v4']/div/div/div[2]/div/section/div[1]/div/section[1]/p[3]/text()")
     movie_directors = movie_doc.xpath("//*[@id='original_header']/div[2]/section/div[3]/ol/li[1]/p[1]/a/text()")
     movie_authors = movie_doc.xpath("//*[@id='original_header']/div[2]/section/div[3]/ol/li[2]/p[1]/a/text()")
-    movie_slogans = movie_doc.xpath("//*[@id='original_header']/div[2]/section/div[3]/h3[1]/text()")
+    movie_slogans = movie_doc.xpath("//*[@id='original_header']/div[2]/section/div[3]/h3[@class='tagline']/text()")
     movie_desriptions = movie_doc.xpath("//*[@id='original_header']/div[2]/section/div[3]/div/p/text()")
 
     # 返回电影详情 - 字典
@@ -42,12 +43,15 @@ def get_movie_info(movie_info_url):
         "电影标语": movie_slogans[0].strip() if movie_slogans else '',
         "电影描述": movie_desriptions[0].strip() if movie_desriptions else '',
     }
-    print(movie_info)
+
     return movie_info
 
 
 def save_all_movies(all_movies):
-    pass
+    with open(f"csv_data/{MOVIE_LIST_FILE}","w",encoding="utf-8") as csvfile:
+        writer = csv.DictWriter(csvfile,fieldnames=["电影名称","电影年份","上映日期","电影标签","电影时长","电影评分","电影语言","电影导演","电影作者","电影标语","电影描述"])
+        writer.writeheader() # 写入表头
+        writer.writerows(all_movies) # 写入数据
 
 # 主函数，定义核心逻辑
 def main():
@@ -69,6 +73,7 @@ def main():
             movie_info = get_movie_info(movie_info_urls)
             all_movies.append(movie_info)
     # 保存数据，保存为csv文件
+    print("获取到所有的电影数据详情，保存电影数据到csv文件...")
     save_all_movies(all_movies)
 
 if __name__ == '__main__':
