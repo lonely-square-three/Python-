@@ -20,3 +20,10 @@
 + Series(类似表格中的一列)
 
 ## 需求: 基于Pandas统计班级学院的各科成绩的最高分、最低分、平均分
+
+## DataFrame
++ 传递一个列表构建(基于列表构建)
++ 基于字典构建
++ 列表当中存放元组构建，并且指定columns
++ 列表当中存放列表构建，手动指定index索引
+ df.index,df.columns,df.values,df.dtypes(获取每一列类型),df.size(获取单元格的数量)三个元素
