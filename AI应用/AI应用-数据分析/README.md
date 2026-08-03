@@ -27,3 +27,13 @@
 + 列表当中存放元组构建，并且指定columns
 + 列表当中存放列表构建，手动指定index索引
  df.index,df.columns,df.values,df.dtypes(获取每一列类型),df.size(获取单元格的数量)三个元素
+
+## Series
++ 传递列表构建
++ 传递元组并且指定索引构建
++ 传递字典构建
++ 对DataFrame的某一列进行投影构建
+
+## 数据读取与写入:read_csv和to_csv方法
+
+## 数据查看、选择、过滤

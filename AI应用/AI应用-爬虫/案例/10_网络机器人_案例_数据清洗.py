@@ -76,7 +76,7 @@ def main():
     all_movies = [] # 保存所有的电影数据
 
     # 循环获取电影列表
-    for page_num in range(1,6):
+    for page_num in range(1,10):
         if page_num == 1:
             # timeout表示超时时间
             response = requests.get(TMDB_TOP_URL_1,timeout=60)
