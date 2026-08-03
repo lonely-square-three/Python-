@@ -1,16 +1,15 @@
 import requests
 import csv
-import sys
 from lxml import html
-
-# 强制标准输出使用 UTF-8，解决 Windows 终端中文乱码
-sys.stdout.reconfigure(encoding='utf-8')
 
 # 常量
 MOVIE_LIST_FILE = "movie_list.csv"
 TMDB_BASE_URL = "https://www.themoviedb.org"
-TMDB_TOP_URL = "https://www.themoviedb.org/movie/top-rated"
+TMDB_TOP_URL_1 = "https://www.themoviedb.org/movie/top-rated" # 当前代码只能获取第一页的数据吗，高分电影榜单数据
+TMDB_TOP_URL_2 = "https://www.themoviedb.org/discover/movie/items" # 获取第二页之后的数据
 
+# 点击载入更多后，浏览器地址并未发生改动
+# 请求方式变为POST请求，每次请求的请求头相同，只有请求体不同，将page作为查找关键
 def get_movie_info(movie_info_url):
     # 发送请求，获取电影详情数据
     movie_response = requests.get(movie_info_url,timeout=60)
@@ -57,7 +56,8 @@ def save_all_movies(all_movies):
 def main():
     # 发送请求，获取榜单数据
     # timeout表示超时时间
-    response = requests.get(TMDB_TOP_URL,timeout=60)
+    response = requests.get(TMDB_TOP_URL_1,timeout=60)
+    print("发送请求获取电影榜单数据...")
 
     # 解析数据，获取电影列表
     document = html.fromstring(response.text)
