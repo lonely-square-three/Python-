@@ -37,3 +37,23 @@
 ## 数据读取与写入:read_csv和to_csv方法
 
 ## 数据查看、选择、过滤
++ 查看
+  + df.head(n) 查看前n行数据
+  + df.tail(n) 查看结尾n数据
+  + df.desribe() 数值列的统计描述
+  + df.info() 查看数据信息(列名、非空计数、数据类型)
+  + df.shape 属性，查看数据维度(行数、列数)
+  + df.columns 属性，查看列名
++ 选择
+  + df['列名'] 操作单列
+  + df[['列1','列2']] 操作多列
+  + df.iloc[start:stop:step] 基于行号完成切片(不包含stop)
+  + df.loc[start:stop:step] 基于索引标签完成切片(含stop)
++ 过滤
+  + 单条件
+    + df[df[过滤条件]]
+    + df[df[过滤条件].isin([属性])]
+    + df[df[过滤条件].between(条件)]
+  + 多条件
+    + &并且
+    + |或
