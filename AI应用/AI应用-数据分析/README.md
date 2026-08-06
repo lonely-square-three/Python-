@@ -82,3 +82,13 @@
 导包 import matplotlib.pyplot as plt，使用pyplot模块
 + x,y的数据量需要一致
 + 可添加元素:Y轴标签，X轴标签，Y轴刻度(标签)、X轴刻度(标签)、画布、网格线、标题
+
+## 创建子图
+为了能够同时展示多个图表，便于图表之间的数据的直观对比和分析，更高效、更专业地组织和呈现复杂的可视化信息，通常会在一个画布上创建多个子图
+```angular2html
+figure, axes = plt.subplots(nrows=1, ncols=2, figsize=(20, 6), dpi=100)
+```
+nrows: 表示行数
+nclos：表示列数
+figure: 表示画布
+axes: 表示创建的某一个元素，用数组下标进行索引
