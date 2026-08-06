@@ -77,3 +77,8 @@
 + 分组后求最大值
 + 分组后求最小值
 + 分组后求平均值
+
+## Matplotlib基础(pip install matplotlib)
+导包 import matplotlib.pyplot as plt，使用pyplot模块
++ x,y的数据量需要一致
++ 可添加元素:Y轴标签，X轴标签，Y轴刻度(标签)、X轴刻度(标签)、画布、网格线、标题
