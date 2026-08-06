@@ -66,7 +66,8 @@ def get_movie_info(movie_info_url):
 
 
 def save_all_movies(all_movies):
-    with open(f"csv_data/{MOVIE_LIST_FILE}","w",encoding="utf-8") as csvfile:
+    # newline='' 防止Windows系统下CSV写入时每行之间出现空行
+    with open(f"csv_data/{MOVIE_LIST_FILE}","w",encoding="utf-8",newline='') as csvfile:
         writer = csv.DictWriter(csvfile,fieldnames=["电影名称","电影年份","上映日期","电影标签","电影时长","电影评分","电影语言","电影导演","电影作者","电影标语","电影描述"])
         writer.writeheader() # 写入表头
         writer.writerows(all_movies) # 写入数据
@@ -76,7 +77,7 @@ def main():
     all_movies = [] # 保存所有的电影数据
 
     # 循环获取电影列表
-    for page_num in range(1,10):
+    for page_num in range(1,25):
         if page_num == 1:
             # timeout表示超时时间
             response = requests.get(TMDB_TOP_URL_1,timeout=60)
